@@ -1,0 +1,39 @@
+﻿<Page x:Class="TaxiProSystemV2.UI.Windows.Auth.RoleSelectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Select Role">
+
+    <Border CornerRadius="30" Background="White" Padding="30">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" Opacity="0.2"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Button Content="←" HorizontalAlignment="Left" FontSize="24" Background="Transparent" 
+                    BorderThickness="0" Foreground="#888" Click="BtnBack_Click"/>
+
+            <StackPanel Grid.Row="1" Margin="0,20,0,30">
+                <TextBlock Text="Who are you?" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextDark}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Choose your account type" Foreground="{StaticResource TextGray}" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                <Button Content="Passenger (User)" Height="60" 
+            Click="BtnPassenger_Click" 
+            Style="{StaticResource MainButtonStyle}" 
+            Background="#FF9800"
+            Margin="0,0,0,20"/>
+                <Button Content="Driver (Captain)" Height="60" 
+            Click="BtnDriver_Click" 
+            Style="{StaticResource MainButtonStyle}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Page>
+    

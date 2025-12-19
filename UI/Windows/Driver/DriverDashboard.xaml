@@ -1,0 +1,138 @@
+﻿<Page x:Class="TaxiProSystemV2.UI.Windows.Driver.DriverDashboard"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Driver Dashboard"
+      FontFamily="Segoe UI"
+      Background="#F5F5F5">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <Button Content="←" HorizontalAlignment="Left" FontSize="24" Background="Transparent" 
+                    BorderThickness="0" Foreground="#888" Margin="0,0,20,0" Click="BtnBack_Click"/>
+
+            <Border Width="50" Height="50" CornerRadius="25" Background="#DDD" Margin="0,0,15,0">
+                <TextBlock Text="🚖" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="Driver Dashboard" FontSize="22" FontWeight="Bold" Foreground="#333"/>
+                <TextBlock x:Name="txtWelcome" Text="Welcome Captain" Foreground="Gray"/>
+            </StackPanel>
+
+            <Button Content="↻ Refresh" HorizontalAlignment="Right" Margin="50,0,0,0"
+                    Background="Transparent" BorderThickness="0" Foreground="#2196F3"
+                    Click="BtnRefresh_Click"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+
+            <StackPanel x:Name="AvailableTripsPanel">
+                <TextBlock Text="Available Trips Nearby" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,15"/>
+
+                <ListView x:Name="TripsGrid" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,15">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="10" Opacity="0.1" ShadowDepth="2"/>
+                                </Border.Effect>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding PassengerName}" FontWeight="Bold" FontSize="16" Foreground="#333"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="📍 "/>
+                                            <TextBlock Text="{Binding PickupLocation}" Foreground="Gray"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                            <TextBlock Text="🏁 "/>
+                                            <TextBlock Text="{Binding DropoffLocation}" Foreground="Gray"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding Price, StringFormat={}{0:C}}" FontWeight="Bold" FontSize="18" Foreground="#4CAF50" HorizontalAlignment="Right" Margin="0,0,0,5"/>
+
+                                        <Button Content="ACCEPT" 
+                                                Width="80" Height="30"
+                                                Background="#4CAF50" Foreground="White"
+                                                BorderThickness="0"
+                                                Cursor="Hand"
+                                                Click="BtnAcceptTrip_Click">
+                                            <Button.Resources>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="CornerRadius" Value="15"/>
+                                                </Style>
+                                            </Button.Resources>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+
+            <StackPanel x:Name="CurrentTripPanel" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+                <TextBlock Text="🟢 CURRENT TRIP" Foreground="#4CAF50" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <Border Background="White" Padding="20" CornerRadius="15">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="20" Opacity="0.2"/>
+                    </Border.Effect>
+                    <StackPanel>
+                        <TextBlock Text="Passenger:" Foreground="Gray"/>
+                        <TextBlock x:Name="txtCurrentPassenger" Text="..." FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                        <TextBlock Text="From:" Foreground="Gray"/>
+                        <TextBlock x:Name="txtCurrentFrom" Text="..." FontSize="16" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="To:" Foreground="Gray"/>
+                        <TextBlock x:Name="txtCurrentTo" Text="..." FontSize="16" Margin="0,0,0,15"/>
+
+                        <Separator Margin="0,10"/>
+
+                        <TextBlock Text="Fare:" Foreground="Gray" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtCurrentPrice" Text="..." FontSize="24" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                        <Button x:Name="BtnStartTrip" Content="▶ START TRIP" Height="45" Margin="0,0,0,10" 
+                                Background="#2196F3" Foreground="White" FontWeight="Bold" BorderThickness="0"
+                                Click="BtnStartTrip_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+
+                        <Button x:Name="BtnEndTrip" Content="🏁 COMPLETE TRIP" Height="45" 
+                                Background="#F44336" Foreground="White" FontWeight="Bold" BorderThickness="0" IsEnabled="False"
+                                Click="BtnEndTrip_Click">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Button Grid.Row="1" Content="Log Out" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+                Foreground="Red" Background="Transparent" BorderThickness="0" 
+                Click="BtnLogout_Click"/>
+    </Grid>
+</Page>
